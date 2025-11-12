@@ -52,3 +52,40 @@ sources:
           period: day
         filter: current_timestamp::date - book_date::date < 30000
       loaded_at_field: book_date::timestamp
+    - name: boarding_passes
+      descriotion: Посадочные талоны
+      columns:
+        - name: ticket_no
+          description: Номер билета
+        - name: flight_id
+          description: Номер рейса
+        - name: boarding_no
+          description: Номер талона
+        - name: seat_no
+          description: Номер места
+
+    - name: flights
+      descriotion: Рейсы
+      columns:
+        - name: flight_id 
+        - name: flight_no 
+        - name: scheduled_departure 
+        - name: scheduled_arrival 
+        - name: departure_airport 
+        - name: arrival_airport 
+        - name: status 
+        - name: aircraft_code 
+        - name: actual_departure 
+        - name: actual_arrival
+        
+    - name: ticket_flights
+      descriotion: Перелёты
+      columns:
+        - name: ticket_no 
+        - name: flight_id 
+        - name: fare_conditions 
+        - name: amount
+
+    
+
+
