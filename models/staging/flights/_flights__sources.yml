@@ -1,0 +1,54 @@
+sources:
+ - name: demo_src
+   description: Данные из БД авиаперелётов
+   database: dwh_flight
+   schema: demo_src
+   tables:
+    - name: aircrafts
+      description: Модели самолётов
+      columns: 
+        - name: aircraft_code 
+          description: Код модели самолёта
+        - name: model
+          description: Название модели самолёта
+        - name: range
+    - name: airports
+      description: Аэропорты
+      columns:
+        - name: airport_code
+          descriotion: Код аэропорта
+        - name: airport_name
+          descriotion: Название
+        - name: city 
+          descriotion: Город
+        - name: coordinates 
+          descriotion: Координаты
+        - name: timezone
+          descriotion: Временная зона
+    - name: seats
+      description: Места в самолётах
+      columns:
+        - name: aircraft_code
+          descriotion: Код самолёта
+        - name: seat_no
+          descriotion: Номер места
+        - name: fare_conditions
+          descriotion: Класс места
+    - name: bookings
+      description: Бронирования
+      columns:
+        - name: book_ref
+          descriotion: Код бронирования
+        - name: book_date
+          descriotion: Дата бронирования
+        - name: total_amount
+          descriotion: Сумма бронирования
+      freshness: 
+        warn_after:
+          count: 600000
+          period: hour
+        error_after:
+          count: 10000
+          period: day
+        filter: current_timestamp::date - book_date::date < 30000
+      loaded_at_field: book_date::timestamp
